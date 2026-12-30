@@ -4,7 +4,9 @@
 
 将可复用的视觉风格（`Style Lock`）资产化，强制通过 Google 官方 **`gemini-nano-banana-3`**（Nano Banana 3，付费层级，无 Free 层级）逐页生成高质量幻灯片图片，并可选组装为纯图片满版 `deck.pptx` 与安全验证的 `.zip` 交付包。
 
-> **English Overview** — A cross-platform, `agentskills.io`-compliant adaptation of [`irenerachel/visual-style-ppt-skill`](https://github.com/irenerachel/visual-style-ppt-skill) for **Google Antigravity** (App / IDE / CLI `agy` / Remote), **Gemini CLI** (paid API keys / Code Assist Standard & Enterprise), **Gemini Apps Skills** (uploadable root-`SKILL.md` ZIP), **Direct Python** (`google-genai >= 3.8.0`, recommended `>= 3.12.0`, Interactions API `v1beta`), **`gemini-api image` CLI**, and **Vertex AI / Gemini Platform** (`enterprise=True, location="global"`, `v1beta1`). Every slide image, thumbnail board, and visual asset is generated exclusively with **`gemini-nano-banana-3`** (GA Dec 8, 2026; paid tier only). HTML/CSS/SVG/canvas/Pillow-drawn slide generation is strictly forbidden.
+> 本项目基于 **[阿真Irene](https://github.com/irenerachel)** 原创的 **[`visual-style-ppt-skill`](https://github.com/irenerachel/visual-style-ppt-skill)** 改造适配而来，特别感谢 **阿真Irene** 与 `visual-style-ppt-skill` 提供的核心方法论、风格体系与完整工作流灵感！
+
+> **English Overview** — A cross-platform, `agentskills.io`-compliant adaptation of **[`irenerachel/visual-style-ppt-skill`](https://github.com/irenerachel/visual-style-ppt-skill)** (created by **[阿真Irene / @irenerachel](https://github.com/irenerachel)**) for **Google Antigravity** (App / IDE / CLI `agy` / Remote), **Gemini CLI** (paid API keys / Code Assist Standard & Enterprise), **Gemini Apps Skills** (uploadable root-`SKILL.md` ZIP), **Direct Python** (`google-genai >= 3.8.0`, recommended `>= 3.12.0`, Interactions API `v1beta`), **`gemini-api image` CLI**, and **Vertex AI / Gemini Platform** (`enterprise=True, location="global"`, `v1beta1`). Every slide image, thumbnail board, and visual asset is generated exclusively with **`gemini-nano-banana-3`** (GA Dec 8, 2026; paid tier only). HTML/CSS/SVG/canvas/Pillow-drawn slide generation is strictly forbidden.
 
 ---
 
@@ -25,7 +27,7 @@
 技能主体位于单一真源目录 `.agents/skills/visual-style-ppt-gemini-nb3/`（共 **16 个文件**，`493,110 B` / 约 `493 KB`，严格满足 `agentskills.io` 与 Gemini Apps Skills 约束）：
 
 ```text
-/home/antigravity/
+visual-style-ppt-gemini-nb3/
 ├── README.md                                        # 本说明文件（中英双语）
 ├── dist/
 │   └── visual-style-ppt-gemini-nb3.zip             # Gemini Apps Skills 上传包（SKILL.md 位于 ZIP 根目录）
@@ -55,8 +57,26 @@
 
 ---
 
-## 来源溯源与许可透明声明 / Provenance & License Transparency
+## 致谢与来源溯源 / Acknowledgements & Provenance
 
+### 特别感谢 / Special Thanks
+
+衷心感谢 **[阿真Irene（`@irenerachel`）](https://github.com/irenerachel)**（公众号：`@阿真Irene`）原创并分享了优秀的 **[`visual-style-ppt-skill`](https://github.com/irenerachel/visual-style-ppt-skill)**（*「【Skill】视觉风格 PPT 生成工作流」*）！
+
+本项目正是基于阿真Irene 的原版 Skill 理念与文档体系改造而来。原版最打动人、也是本适配版完整保留的核心设计包括：
+
+- **视觉风格资产化（`Style Lock`）**：不追求堆砌可编辑文本框，而是把每页幻灯片视为高完成度视觉图片，将字体气质、配色比例、网格边框、页眉页脚与负面约束沉淀为可跨项目复用的风格文件，再用 PPTX 作为最终交付容器。
+- **稳定完整的 SOP 工作流**：从任务分类、风格提炼/访谈、故事弧提纲（`outline.md`）与提示词生成（`prompts.md`），到**缩略图先行（Pass A → Pass B）**、逐页出图（一页一图）、定向返修留档，再到 `deck.pptx` 与 `.zip` 打包交付。
+- **三套经典内置视觉风格**：`terminal-tech-magazine.md`（终端科技杂志风）、`impact-grid-editorial.md`（高冲击编辑网格风）、`french-editorial-commerce.md`（法式电商杂志风）。
+- **克制且实用的创作原则**：风格隔离、无画布外边框、低信息密度、中文优先、不自动加日期，以及出图前与打包前的双确认门禁。
+
+在此基础上，本适配版（`visual-style-ppt-gemini-nb3`）完成了面向 **Google Antigravity / Gemini CLI / Gemini Apps** 的跨平台规范化改造、生图模型迁移至 **`gemini-nano-banana-3`**、配套 4 个可执行 Python 脚本（生图 / 组装 PPTX / 安全打包 / 合规校验）、上游 14 项细节对齐修复，以及 103 项离线/模拟自动化测试与对抗式审查。
+
+> **English Acknowledgements** — Sincere thanks to **[阿真Irene (`@irenerachel`)](https://github.com/irenerachel)** (WeChat Official Account: `@阿真Irene`) for creating and sharing **[`visual-style-ppt-skill`](https://github.com/irenerachel/visual-style-ppt-skill)** (*Style-driven Codex Skill for turning documents, articles, and visual references into image-first presentation decks*). This repository builds directly upon her original core ideas—treating visual style as a reusable `Style Lock` asset, image-first slides with PPTX as a delivery container, thumbnail-first two-pass workflow, style isolation, no outer borders, low text density, Chinese-first defaults, no automatic dates, and her three built-in style files (`terminal-tech-magazine.md`, `impact-grid-editorial.md`, `french-editorial-commerce.md`)—while adapting the package for **Google Antigravity**, **Gemini CLI**, **Gemini Apps Skills**, and **`gemini-nano-banana-3`**, adding executable Python scripts, documentation reconciliation, and automated verification.
+
+### 上游来源与许可说明 / Upstream Source & License Transparency
+
+- **原作者主页 / Original Author**：[阿真Irene (`https://github.com/irenerachel`)](https://github.com/irenerachel) · 公众号 `@阿真Irene`
 - **上游仓库 / Upstream Repository**：`https://github.com/irenerachel/visual-style-ppt-skill`
 - **基准提交 / Base Commit**：`71224618a2049dc47c3f32b01e1fff119dc03f45`（上游共 11 个纯文本文档，0 脚本，0 二进制文件）
 - **许可说明 / License Status**：上游仓库**没有 `LICENSE` 文件**（GitHub `licenseInfo: null`）。本适配版**不声明、不虚构 MIT / Apache / BSD 或任何开源许可证**；保留原作者个人署名与来源溯源，相关权利与再分发约束以上游仓库条款为准。
@@ -103,6 +123,14 @@
 - **安装**：
   - 项目级 / Remote 推荐：保留在仓库 `<repo>/.agents/skills/visual-style-ppt-gemini-nb3/`（Remote Agents 仅加载绑定仓库中的该目录或通过 `Plugins > Skills` 上传）。
   - 本机全局：复制到 `~/.gemini/config/skills/visual-style-ppt-gemini-nb3/`（优先级高于 `~/.agents/skills/`）。
+  - 从本仓库一键安装到全局（macOS / Linux）：
+    ```bash
+    git clone --depth=1 https://github.com/Ericchu0521/visual-style-ppt-gemini-nb3.git /tmp/vs-ppt-nb3 && \
+    mkdir -p ~/.gemini/config/skills && \
+    rm -rf ~/.gemini/config/skills/visual-style-ppt-gemini-nb3 && \
+    cp -R /tmp/vs-ppt-nb3/.agents/skills/visual-style-ppt-gemini-nb3 ~/.gemini/config/skills/ && \
+    rm -rf /tmp/vs-ppt-nb3
+    ```
 - **生图执行**：个人 Google 账号内置 **`image-generator` 子代理**（底层已接入 Nano Banana 3）：无需配置 API key，使用独立滚动额度，内置结果核验与最多 `3` 次自动尝试。企业/Cloud 网络仅支持 **`global` 部署端点**。
 - **SDK 警示**：若通过 Antigravity Python SDK 调用 `BuiltinTools.GENERATE_IMAGE`，请显式覆盖默认模型 `gemini-3.1-flash-lite-image`。
 
