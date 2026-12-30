@@ -1,0 +1,24 @@
+# Optional Python dependencies for .agents/skills/visual-style-ppt-gemini-nb3/scripts/
+# Python 3.11+ required by google-genai >= 3.8.0 (verified on Python 3.12).
+#
+# Zero-install / stdlib-only commands:
+#   - scripts/generate_slides.py --dry-run   (validation + cost/payload preview)
+#   - scripts/package_delivery.py            (safe .zip delivery packaging)
+#   - scripts/validate_skill.py              (optional PyYAML enables full YAML parser)
+#
+# NEVER install deprecated google-generativeai (deprecated Nov 30, 2025).
+
+# Live gemini-nano-banana-3 generation via Interactions API v1beta / Vertex AI v1beta1
+# Minimum 3.8.0 for NB3 v1beta fields; >=3.12.0 recommended (Dec 18, 2026 latest release)
+google-genai>=3.8.0
+
+# Image-only full-bleed PPTX assembly (scripts/assemble_pptx.py)
+python-pptx
+
+# Image dimension, EXIF orientation, hard-mask validation & alpha inspection
+# (scripts/assemble_pptx.py, optional in scripts/generate_slides.py)
+# >=12.3.0 fixes CVE-2026-54058 (McIdas AREA out-of-bounds read)
+Pillow>=12.3.0
+
+# Optional: full YAML frontmatter parsing in scripts/validate_skill.py
+PyYAML
